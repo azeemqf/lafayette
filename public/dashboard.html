@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lafayette OCI Dashboard</title>
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Sidebar ───────────────────────────────────── -->
+    <aside id="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">☁️</div>
+        <div class="sidebar-logo-text">
+          <strong>Lafayette OCI</strong>
+          <span>Infrastructure Dashboard</span>
+        </div>
+      </div>
+
+      <div class="sidebar-nav-label">Navigation</div>
+      <nav class="sidebar-nav">
+        <a href="#" data-section="overview" class="active">
+          <span class="nav-icon">🏠</span> Overview
+        </a>
+        <a href="#" data-section="compute">
+          <span class="nav-icon">🖥️</span> Compute
+        </a>
+        <a href="#" data-section="storage">
+          <span class="nav-icon">🗄️</span> Object Storage
+        </a>
+        <a href="#" data-section="networking">
+          <span class="nav-icon">🌐</span> Networking
+        </a>
+        <a href="#" data-section="billing">
+          <span class="nav-icon">💳</span> Billing
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/">← Marketing Site</a>
+      </div>
+    </aside>
+
+    <!-- ── Main content ──────────────────────────────── -->
+    <main id="content">
+      <header id="topbar">
+        <h1 id="section-title">Overview</h1>
+        <span class="mock-badge">MOCK DATA</span>
+        <select class="region-select" id="region-select">
+          <option value="">All Regions</option>
+          <option value="us-phoenix-1">US West (Phoenix)</option>
+          <option value="us-ashburn-1">US East (Ashburn)</option>
+          <option value="eu-frankfurt-1">EU (Frankfurt)</option>
+          <option value="ap-tokyo-1">AP (Tokyo)</option>
+        </select>
+        <button class="btn-refresh" id="btn-refresh">
+          ↻ Refresh
+        </button>
+      </header>
+
+      <div id="section-container">
+        <div class="loading"><div class="spinner"></div> Loading…</div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/compute.js"></script>
+  <script src="/js/storage.js"></script>
+  <script src="/js/networking.js"></script>
+  <script src="/js/billing.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
